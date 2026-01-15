@@ -1,5 +1,6 @@
 package projeto_cadastro.src.repository;
 
+import projeto_cadastro.src.domain.Email;
 import projeto_cadastro.src.domain.Usuario;
 
 import java.util.ArrayList;
@@ -9,15 +10,32 @@ public class UsuarioRepository {
     private List<Usuario> usuarios = new ArrayList<>();
 
     public boolean salvar(Usuario usuario){
-        boolean result = this.usuarios.add(usuario);
-        if(result){
-            return true;
-        } else {
-            return false;
-        }
+        return this.usuarios.add(usuario);
     }
 
     public List<Usuario> listarTodos(){
         return new ArrayList<>(usuarios);
     }
+
+    public boolean emailExiste(String email){
+        for(int i = 0; i<usuarios.size(); i++){
+            Usuario u = usuarios.get(i);
+            //se der dois getEmail ele retorna a string email e nao o objeto email
+            if(u.getEmail().getEmail().equals(email)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Usuario usuarioPorEmail(String emailUser){
+        for(int i = 0; i < usuarios.size(); i++){
+            Usuario u = usuarios.get(i);
+            if(u.getEmail().getEmail().equals(emailUser)){
+                return usuarios.get(i);
+            }
+        }
+        return null;
+    }
+
 }

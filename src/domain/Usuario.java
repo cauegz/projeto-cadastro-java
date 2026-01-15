@@ -4,13 +4,23 @@ public class Usuario {
 
     private String name;
     private Email email;
+    private Senha senha;
 
-    public Usuario(String name, Email email){
+    public Usuario(String name, Email email, Senha senha){
         if(name.isBlank() || name == null){
             throw new IllegalArgumentException("Nome não deve ser nulo");
         }
         this.name = name;
         this.email = email;
+        this.senha = senha;
+    }
+
+    public Senha getSenha() {
+        return this.senha;
+    }
+
+    public Email getEmail() {
+        return this.email;
     }
 
     @Override

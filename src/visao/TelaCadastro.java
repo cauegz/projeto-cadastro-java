@@ -1,6 +1,7 @@
 package projeto_cadastro.src.visao;
 
 import projeto_cadastro.src.domain.Email;
+import projeto_cadastro.src.domain.Senha;
 import projeto_cadastro.src.domain.Usuario;
 import projeto_cadastro.src.repository.UsuarioRepository;
 import projeto_cadastro.src.service.CadastroUsuarioService;
@@ -19,13 +20,17 @@ public class TelaCadastro extends JFrame {
         configuraJanela();
 
         JButton botaoCadastro = new JButton("Cadastrar");
+        JButton botaoLogin = new JButton("Login");
         JButton botaoListar = new JButton("Listar Todos");
-        add(botaoCadastro);
+
         add(botaoListar);
+        add(botaoCadastro);
+        add(botaoLogin);
 
         setVisible(true);
 
         botaoCadastro.addActionListener(e -> { cadastrar(); });
+        botaoLogin.addActionListener(e -> { login(); });
         botaoListar.addActionListener(e -> { listar(); });
     }
 
@@ -41,12 +46,14 @@ public class TelaCadastro extends JFrame {
         try{
             String name = JOptionPane.showInputDialog("Digite seu nome: ");
             String emailUser = JOptionPane.showInputDialog("Digite seu email: ");
+            String senhaUser = JOptionPane.showInputDialog("Digite sua senha: ");
 
+            Senha senha = new Senha(senhaUser);
             Email email = new Email(emailUser);
 
-            service.cadastro(name, email);
-
-            JOptionPane.showMessageDialog(this,"Usuário cadastrado com sucesso");
+            if(service.cadastro(name, email, senha)) {
+                JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso");
+            }
         } catch (IllegalArgumentException erro) {
             JOptionPane.showMessageDialog(this,"Erro: " + erro.getMessage());
         }
@@ -55,6 +62,18 @@ public class TelaCadastro extends JFrame {
     private void listar(){
         List<Usuario> ArrayLista = repository.listarTodos();
         JOptionPane.showMessageDialog(this, ArrayLista.toString());
+    }
 
+    private void login(){
+        try{
+            String email = JOptionPane.showInputDialog("Digite seu email: ");
+            String senha = JOptionPane.showInputDialog("Digite sua senha: ");
+
+            if(service.login(email, senha)) {
+                JOptionPane.showMessageDialog(this, "Login realizado");
+            }
+        }catch (IllegalArgumentException erro){
+            JOptionPane.showMessageDialog(this, "Erro: " + erro.getMessage());
+        }
     }
 }
