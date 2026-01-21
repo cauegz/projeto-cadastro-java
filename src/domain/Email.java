@@ -1,5 +1,7 @@
 package projeto_cadastro.src.domain;
 
+import java.util.Objects;
+
 public class Email {
     private String email;
     public Email(String email){
@@ -18,5 +20,19 @@ public class Email {
     }
     public String getEmail(){
         return this.email;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if ((null == o) || (this.getClass() != o.getClass())) {
+            return false;
+        }
+        final Email email1 = (Email) o;
+        return Objects.equals(this.email, email1.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(this.email);
     }
 }

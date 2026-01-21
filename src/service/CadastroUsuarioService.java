@@ -14,23 +14,24 @@ public class CadastroUsuarioService {
     }
 
     public boolean cadastro(String name, Email email, Senha senha){
+        if(this.UserRepository.emailExiste(email)){
+            throw new IllegalArgumentException("Email já cadastrado");
+        }
         Usuario user = new Usuario(name, email, senha);
         return this.UserRepository.salvar(user);
     }
 
     public boolean login(String emailUser, String senhaUser){
         Usuario user = this.UserRepository.usuarioPorEmail(emailUser);
+
         if(user == null){
             throw new IllegalArgumentException("Email não cadastrado");
         }
-        if(this.UserRepository.emailExiste(emailUser)) {
-            if (user.getSenha().verificaSenha(senhaUser)) {
-                return true;
-            } else {
-                throw new IllegalArgumentException("Senha incorreta");
-            }
+
+        if (user.getSenha().verificaSenha(senhaUser)) {
+            return true;
         } else {
-            throw new IllegalArgumentException("Email não existe");
+            throw new IllegalArgumentException("Senha incorreta");
         }
     }
 }

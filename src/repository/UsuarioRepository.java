@@ -38,4 +38,7 @@ public class UsuarioRepository {
         return null;
     }
 
+    public boolean emailExiste(Email email){
+        return usuarios.stream().anyMatch(u -> u.getEmail().equals(email));
+    }
 }

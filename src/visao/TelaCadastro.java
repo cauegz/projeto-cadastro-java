@@ -1,37 +1,42 @@
 package projeto_cadastro.src.visao;
 
-import projeto_cadastro.src.domain.Email;
-import projeto_cadastro.src.domain.Senha;
-import projeto_cadastro.src.domain.Usuario;
-import projeto_cadastro.src.repository.UsuarioRepository;
-import projeto_cadastro.src.service.CadastroUsuarioService;
+import projeto_cadastro.src.controller.UsuarioController;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
 
 public class TelaCadastro extends JFrame {
-    CadastroUsuarioService service;
-    UsuarioRepository repository;
-    public TelaCadastro(CadastroUsuarioService service, UsuarioRepository repository){
-        this.service = service;
-        this.repository = repository;
+    UsuarioController control;
+
+    private CardLayout cl = new CardLayout();
+    private JPanel c = new JPanel(cl);
+
+    private JTextField textEmailCad = new JTextField(20);
+    private JTextField textNomeCad = new JTextField(20);
+    private JPasswordField textSenhaCad = new JPasswordField(20);
+
+    private JTextField textEmailLog = new JTextField(20);
+    private JPasswordField textSenhaLog = new JPasswordField(20);
+
+    public TelaCadastro(UsuarioController control){
+        this.control = control;
 
         configuraJanela();
 
-        JButton botaoCadastro = new JButton("Cadastrar");
-        JButton botaoLogin = new JButton("Login");
-        JButton botaoListar = new JButton("Listar Todos");
+        //cria os paineis que vao ser gerenciados pelo cardLayout
+        JPanel painelLogin = criaTelaLogin();
+        JPanel painelCadastro = criaTelaCadastro();
+        JPanel painelMenu = criaTelaMenu();
 
-        add(botaoListar);
-        add(botaoCadastro);
-        add(botaoLogin);
+        //adiciona os paineis em um painel, para depois o carLayout poder decidir qual utilizar
+        c.add(painelMenu, "TELA_MENU");
+        c.add(painelLogin, "TELA_LOGIN");
+        c.add(painelCadastro, "TELA_CADASTRO");
+
+        //adiciona o painel já com as telas dentro na janela
+        add(c);
 
         setVisible(true);
-
-        botaoCadastro.addActionListener(e -> { cadastrar(); });
-        botaoLogin.addActionListener(e -> { login(); });
-        botaoListar.addActionListener(e -> { listar(); });
     }
 
     private void configuraJanela(){
@@ -39,41 +44,82 @@ public class TelaCadastro extends JFrame {
         setSize(400,300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setLayout(new FlowLayout());
+        setLayout(new BorderLayout());
     }
 
-    private void cadastrar(){
-        try{
-            String name = JOptionPane.showInputDialog("Digite seu nome: ");
-            String emailUser = JOptionPane.showInputDialog("Digite seu email: ");
-            String senhaUser = JOptionPane.showInputDialog("Digite sua senha: ");
+    private JPanel criaTelaLogin(){
+        JPanel painel = new JPanel(new GridLayout(4, 2));
 
-            Senha senha = new Senha(senhaUser);
-            Email email = new Email(emailUser);
+        JLabel labelEmail = new JLabel("Email: ");
+        JLabel labelSenha = new JLabel("Senha: ");
 
-            if(service.cadastro(name, email, senha)) {
-                JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso");
-            }
-        } catch (IllegalArgumentException erro) {
-            JOptionPane.showMessageDialog(this,"Erro: " + erro.getMessage());
-        }
+        JButton btnVoltar = new JButton("Voltar");
+        JButton btnEnviar = new JButton("Login");
+
+        painel.add(labelEmail);
+        painel.add(textEmailLog);
+
+        painel.add(labelSenha);
+        painel.add(textSenhaLog);
+
+        painel.add(btnEnviar);
+        painel.add(btnVoltar);
+
+        btnVoltar.addActionListener(e -> { cl.show(c, "TELA_MENU"); });
+
+        btnEnviar.addActionListener(e -> {
+            JOptionPane.showMessageDialog(null,control.login(textEmailCad.getText(), new String(textSenhaCad.getPassword())));
+        });
+
+        return painel;
     }
 
-    private void listar(){
-        List<Usuario> ArrayLista = repository.listarTodos();
-        JOptionPane.showMessageDialog(this, ArrayLista.toString());
+    private JPanel criaTelaCadastro(){
+        JPanel painel = new JPanel(new GridLayout(4, 2));
+
+        JLabel labelNome = new JLabel("Nome: ");
+        JLabel labelEmail = new JLabel("Email: ");
+        JLabel labelSenha = new JLabel("Senha: ");
+
+        JButton btnVoltar = new JButton("Voltar");
+        JButton btnEnviar = new JButton("Cadastrar");
+
+        painel.add(labelEmail);
+        painel.add(textEmailCad);
+
+        painel.add(labelNome);
+        painel.add(textNomeCad);
+
+        painel.add(labelSenha);
+        painel.add(textSenhaCad);
+
+        painel.add(btnEnviar);
+        painel.add(btnVoltar);
+
+        btnVoltar.addActionListener(e -> { cl.show(c, "TELA_MENU"); });
+
+        btnEnviar.addActionListener(e -> {
+            JOptionPane.showMessageDialog(null,control.cadastrar(textNomeCad.getText(), textEmailCad.getText(), new String(textSenhaCad.getPassword())));
+        });
+
+        return painel;
     }
 
-    private void login(){
-        try{
-            String email = JOptionPane.showInputDialog("Digite seu email: ");
-            String senha = JOptionPane.showInputDialog("Digite sua senha: ");
+    private JPanel criaTelaMenu(){
+        JPanel painel = new JPanel();
 
-            if(service.login(email, senha)) {
-                JOptionPane.showMessageDialog(this, "Login realizado");
-            }
-        }catch (IllegalArgumentException erro){
-            JOptionPane.showMessageDialog(this, "Erro: " + erro.getMessage());
-        }
+        JButton botaoCadastro = new JButton("Cadastrar");
+        JButton botaoLogin = new JButton("Login");
+        JButton botaoListar = new JButton("Listar Todos");
+
+        painel.add(botaoListar);
+        painel.add(botaoCadastro);
+        painel.add(botaoLogin);
+
+        botaoCadastro.addActionListener(e -> { cl.show(c, "TELA_CADASTRO"); });
+        botaoLogin.addActionListener(e -> { cl.show(c, "TELA_LOGIN"); });
+        botaoListar.addActionListener(e -> { JOptionPane.showMessageDialog(null,control.listar()); });
+
+        return painel;
     }
 }

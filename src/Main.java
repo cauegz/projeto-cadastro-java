@@ -1,5 +1,6 @@
 package projeto_cadastro.src;
 
+import projeto_cadastro.src.controller.UsuarioController;
 import projeto_cadastro.src.domain.Email;
 import projeto_cadastro.src.domain.Usuario;
 import projeto_cadastro.src.repository.UsuarioRepository;
@@ -13,7 +14,9 @@ public class Main {
 
         UsuarioRepository repository = new UsuarioRepository();
         CadastroUsuarioService service = new CadastroUsuarioService(repository);
-        TelaCadastro tela = new TelaCadastro(service, repository);
 
+        UsuarioController controller = new UsuarioController(service, repository);
+
+        TelaCadastro tela = new TelaCadastro(controller);
     }
 }
