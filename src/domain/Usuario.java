@@ -30,4 +30,8 @@ public class Usuario {
                 ", email=" + email.getEmail() +
                 '}';
     }
+
+    public String getName() {
+        return this.name;
+    }
 }

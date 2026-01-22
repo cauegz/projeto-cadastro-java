@@ -9,8 +9,8 @@ import java.util.List;
 public class UsuarioRepository {
     private List<Usuario> usuarios = new ArrayList<>();
 
-    public boolean salvar(Usuario usuario){
-        return this.usuarios.add(usuario);
+    public void salvar(Usuario usuario){
+        this.usuarios.add(usuario);
     }
 
     public List<Usuario> listarTodos(){

@@ -5,6 +5,8 @@ import projeto_cadastro.src.domain.Senha;
 import projeto_cadastro.src.domain.Usuario;
 import projeto_cadastro.src.repository.UsuarioRepository;
 
+import java.util.List;
+
 public class CadastroUsuarioService {
 
     private UsuarioRepository UserRepository;
@@ -13,15 +15,17 @@ public class CadastroUsuarioService {
         this.UserRepository = UserRepository;
     }
 
-    public boolean cadastro(String name, Email email, Senha senha){
+    public void cadastro(String name, String emailUser, String senhaUser){
+        Email email = new Email(emailUser);
         if(this.UserRepository.emailExiste(email)){
             throw new IllegalArgumentException("Email já cadastrado");
         }
+        Senha senha = new Senha(senhaUser);
         Usuario user = new Usuario(name, email, senha);
-        return this.UserRepository.salvar(user);
+        this.UserRepository.salvar(user);
     }
 
-    public boolean login(String emailUser, String senhaUser){
+    public void login(String emailUser, String senhaUser){
         Usuario user = this.UserRepository.usuarioPorEmail(emailUser);
 
         if(user == null){
@@ -29,9 +33,23 @@ public class CadastroUsuarioService {
         }
 
         if (user.getSenha().verificaSenha(senhaUser)) {
-            return true;
+            return;
         } else {
             throw new IllegalArgumentException("Senha incorreta");
         }
+    }
+
+    public String obterlistaUsuarios(){
+        List<Usuario> ArrayLista = UserRepository.listarTodos();
+        StringBuilder sb = new StringBuilder();
+        if(ArrayLista.isEmpty()){
+            return "Sem usuários cadastrados";
+        }
+        sb.append("-----LISTA DE USUÁSIOS-----\n\n");
+        for(Usuario u : ArrayLista){
+            sb.append("Nome: " + u.getName())
+                    .append(" | Email: " + u.getEmail().getEmail());
+        }
+        return sb.toString();
     }
 }

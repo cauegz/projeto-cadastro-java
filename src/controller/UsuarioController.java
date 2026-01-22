@@ -1,48 +1,60 @@
 package projeto_cadastro.src.controller;
 
-import projeto_cadastro.src.domain.Email;
-import projeto_cadastro.src.domain.Senha;
-import projeto_cadastro.src.domain.Usuario;
-import projeto_cadastro.src.repository.UsuarioRepository;
 import projeto_cadastro.src.service.CadastroUsuarioService;
+import projeto_cadastro.src.visao.TelaPrincipal;
+import projeto_cadastro.src.visao.painels.PainelCadastro;
+import projeto_cadastro.src.visao.painels.PainelInterface;
 
 import javax.swing.*;
-import java.util.List;
+
+import static projeto_cadastro.src.util.Constantes.*;
 
 public class UsuarioController {
     CadastroUsuarioService service;
-    UsuarioRepository repository;
-    public UsuarioController(CadastroUsuarioService service, UsuarioRepository repository){
+
+    public UsuarioController(CadastroUsuarioService service){
         this.service = service;
-        this.repository = repository;
     }
-    public String cadastrar(String name, String emailUser, String senhaUser){
+    public void cadastrar(String name, String emailUser, String senhaUser, PainelInterface painelAtual, TelaPrincipal view){
         try{
-            Senha senha = new Senha(senhaUser);
-            Email email = new Email(emailUser);
+            service.cadastro(name, emailUser, senhaUser);
+            JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
 
-            if(service.cadastro(name, email, senha)) {
-                return "Usuário cadastrado com sucesso";
-            }
+            painelAtual.limpar();
+            view.goTo(LOGIN_KEY);
         } catch (IllegalArgumentException erro) {
-            return "Erro: " + erro.getMessage();
+            JOptionPane.showMessageDialog(null, "Erro: " + erro.getMessage());
         }
-        return "";
     }
 
-    public String listar(){
-        List<Usuario> ArrayLista = repository.listarTodos();
-        return ArrayLista.toString();
+    public void listar(){
+        String listaFormatada = service.obterlistaUsuarios();
+
+        JOptionPane.showMessageDialog(null, listaFormatada);
     }
 
-    public String login(String email, String senha){
+    public void login(String email, String senha, PainelInterface painelAtual, TelaPrincipal view){
         try{
-            if(service.login(email, senha)) {
-                return "Login realizado";
-            }
+            service.login(email, senha);
+            JOptionPane.showMessageDialog(null, "Login realizado com sucesso");
+            painelAtual.limpar();
+            view.goTo(HOME_KEY);
+
         }catch (IllegalArgumentException erro){
-             return "Erro: " + erro.getMessage();
+             JOptionPane.showMessageDialog(null, "Erro: " + erro.getMessage());
+             view.limparSenhaLogin();
         }
-        return "";
+    }
+
+    public void voltar(int id, PainelInterface painelAtual, TelaPrincipal view){
+        view.goTo(MENU_KEY);
+        switch (id){
+            case LOGIN_BACK:
+                painelAtual.limpar();
+                break;
+            case CADASTRO_BACK:
+                painelAtual.limpar();
+                break;
+        }
     }
 }
