@@ -19,9 +19,16 @@ public class PainelHome extends JPanel implements PainelInterface {
 
         this.welcome = new JLabel("Bem vindo ao meu sistema: ");
 
+        JButton btnlogout = new JButton("Logout");
+
         JPanel painel = new JPanel();
 
         painel.add(welcome);
+        painel.add(btnlogout);
+
+        btnlogout.addActionListener( e -> {
+            control.logout(view);
+        });
 
         this.add(painel);
     }
@@ -36,5 +43,9 @@ public class PainelHome extends JPanel implements PainelInterface {
         } else {
             this.welcome = new JLabel("Erro: usuário nulo");
         }
+    }
+
+    private void logout(){
+        Sessao.limparSessao();
     }
 }

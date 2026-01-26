@@ -1,6 +1,7 @@
 package projeto_cadastro.src.controller;
 
 import projeto_cadastro.src.service.CadastroUsuarioService;
+import projeto_cadastro.src.util.Sessao;
 import projeto_cadastro.src.visao.TelaPrincipal;
 import projeto_cadastro.src.visao.painels.PainelCadastro;
 import projeto_cadastro.src.visao.painels.PainelInterface;
@@ -21,7 +22,7 @@ public class UsuarioController {
             JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
 
             painelAtual.limpar();
-            view.goTo(HOME_KEY);
+            view.goTo(LOGIN_KEY);
         } catch (IllegalArgumentException erro) {
             JOptionPane.showMessageDialog(null, "Erro: " + erro.getMessage());
         }
@@ -56,5 +57,10 @@ public class UsuarioController {
                 painelAtual.limpar();
                 break;
         }
+    }
+
+    public void logout(TelaPrincipal view){
+        Sessao.limparSessao();
+        view.goTo(MENU_KEY);
     }
 }
