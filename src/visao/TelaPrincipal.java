@@ -34,6 +34,7 @@ public class TelaPrincipal extends JFrame {
         c.add(pMenu, MENU_KEY);
         c.add(pLogin, LOGIN_KEY);
         c.add(pCadastro, CADASTRO_KEY);
+        c.add(pHome, HOME_KEY);
 
         //adiciona o painel já com as telas dentro na janela
         add(c, BorderLayout.CENTER);
@@ -50,6 +51,9 @@ public class TelaPrincipal extends JFrame {
     }
 
     public void goTo(String key){
+        if(key.equals(HOME_KEY)){
+            pHome.atualizaDados();
+        }
         cl.show(c, key);
     }
 

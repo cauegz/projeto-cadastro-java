@@ -21,7 +21,7 @@ public class UsuarioController {
             JOptionPane.showMessageDialog(null, "Usuário cadastrado com sucesso");
 
             painelAtual.limpar();
-            view.goTo(LOGIN_KEY);
+            view.goTo(HOME_KEY);
         } catch (IllegalArgumentException erro) {
             JOptionPane.showMessageDialog(null, "Erro: " + erro.getMessage());
         }

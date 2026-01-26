@@ -4,6 +4,7 @@ import projeto_cadastro.src.domain.Email;
 import projeto_cadastro.src.domain.Senha;
 import projeto_cadastro.src.domain.Usuario;
 import projeto_cadastro.src.repository.UsuarioRepository;
+import projeto_cadastro.src.util.Sessao;
 
 import java.util.List;
 
@@ -33,6 +34,7 @@ public class CadastroUsuarioService {
         }
 
         if (user.getSenha().verificaSenha(senhaUser)) {
+            Sessao.setUser(user);
             return;
         } else {
             throw new IllegalArgumentException("Senha incorreta");
